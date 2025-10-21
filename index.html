@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能型響應式網站範例</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">RWD 功能網頁</a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="切換導覽選單">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">關於RWD</a></li>
+                <li><a href="#features">核心技術</a></li>
+                <li><a href="#contact">聯絡我們</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="about">
+        <h1>響應式網站 (Responsive Web Design, RWD)</h1>
+        <p>一個好的網站應能在任何設備上提供最佳的瀏覽體驗，不論是桌上型電腦、平板還是手機。</p>
+        <p>這就是 RWD 的核心精神：**一次設計，隨處適應。**</p>
+    </header>
+
+    <main class="container">
+        <h2 id="features">RWD 核心技術</h2>
+        <div class="cards-layout">
+            
+            <div class="card">
+                <h3>Viewport 設定</h3>
+                <p>在 $\text{<head>}$ 中加入 $\text{<meta name="viewport" content="width=device-width, initial-scale=1.0">}$，確保頁面寬度等於設備寬度。</p>
+            </div>
+            <div class="card">
+                <h3>Media Queries</h3>
+                <p>使用 $\text{@media}$ 規則根據設備的特性應用不同的 CSS 樣式。這是實現不同斷點佈局轉換的關鍵。</p>
+            </div>
+            <div class="card">
+                <h3>彈性網格與圖片</h3>
+                <p>使用相對單位（如 $\text{%}$ 或 $\text{vw}$）來定義寬度，並確保圖片使用 $\text{max-width: 100\%}$，使其不會超出容器範圍。</p>
+            </div>
+        </div>
+    </main>
+    
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>聯絡我們</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">您的姓名:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">電子郵件:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">您的訊息:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">送出訊息</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 響應式功能網站範例 | 嘗試改變瀏覽器視窗大小來觀察選單和佈局的變化！</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

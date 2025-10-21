@@ -1,0 +1,228 @@
+/* 基本重設 (與您的原程式碼相同) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 導覽列樣式 (新增) */
+.navbar {
+    background-color: #333;
+    padding: 10px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between; /* 標誌和連結分開兩邊 */
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex; /* 預設為橫向排列 (桌機) */
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+.nav-links li a:hover {
+    background-color: #555;
+}
+
+.menu-toggle {
+    /* 漢堡選單按鈕：預設隱藏 (桌機不需要) */
+    display: none; 
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+
+/* 表單樣式 (新增) */
+.contact-section {
+    padding: 50px 0;
+    background-color: white;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 20px auto 0;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block; /* 讓標籤和輸入框各佔一行 */
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%; /* 響應式設計：輸入框佔滿父容器寬度 */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.form-group textarea {
+    resize: vertical; /* 允許垂直調整大小 */
+}
+
+.submit-button {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #1e7e34;
+}
+
+
+/* 您的原有樣式 (保留) */
+.hero {
+    background-color: #007bff;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.cards-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1 1 30%; /* 桌機版三欄 */
+    min-width: 280px; 
+}
+
+.card h3 {
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background-color: #333;
+    color: white;
+}
+
+
+/* 響應式設計：Media Queries (重點調整) */
+
+/* --- 適用於 平板/手機 的佈局 (最大寬度 768px) --- */
+@media (max-width: 768px) {
+    
+    /* 導覽列：從橫向變為漢堡選單模式 */
+    .menu-toggle {
+        display: block; /* 顯示漢堡選單按鈕 */
+    }
+
+    .nav-links {
+        /* 在小螢幕上：垂直堆疊，並預設隱藏 */
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        position: absolute; /* 絕對定位，讓選單疊在內容上方 */
+        top: 60px; /* 從導覽列下方開始 */
+        left: 0;
+        background-color: #333;
+        z-index: 10;
+        padding-bottom: 10px;
+    }
+    
+    /* JavaScript 會為選單加上這個 class 讓它顯示 */
+    .nav-links.active {
+        display: flex; 
+    }
+
+    .nav-links li {
+        text-align: center;
+        margin: 5px 0;
+    }
+    
+    /* 內容區塊：卡片從三欄變成兩欄 */
+    .cards-layout {
+        justify-content: space-around;
+    }
+
+    .card {
+        flex: 1 1 45%; 
+    }
+}
+
+/* --- 適用於 手機 的佈局 (最大寬度 480px) --- */
+@media (max-width: 480px) {
+    
+    /* 內容區塊：卡片從兩欄變成單欄 */
+    .card {
+        flex: 1 1 100%; /* 單欄顯示 */
+    }
+    
+    /* 表單區塊：略為調整內邊距 */
+    .contact-form {
+        padding: 15px;
+        margin: 15px;
+    }
+
+    .hero h1 {
+        font-size: 2em;
+    }
+}
